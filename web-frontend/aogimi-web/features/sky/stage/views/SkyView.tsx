@@ -74,19 +74,17 @@ import { type CardDraft, type DeckWithCards, type SkyCardRecord, toSkyCard } fro
  */
 
 /** Camera insets — **field-relative** (the map fills the field). The header
- *  row is 20 from the top and 48 tall; the inspector and the map's free window
- *  both start at 92, a 24px gutter below it. Each other edge is a plain 24px
- *  gutter, and the inspector — the one piece of chrome that comes and goes —
- *  adds its 20 offset + 340 width on the right while it is open. */
+ *  row is 20 from the top and 48 tall; the map's free window starts at 92, a
+ *  24px gutter below it. Each other edge is a plain 24px gutter. The inspector
+ *  takes **no** inset: it floats over the sky. It used to add its width on the
+ *  right while open, and because the camera holds still across an insets
+ *  change, the fit shrank under a fixed zoom and every star swelled the moment
+ *  one was clicked (`relZoom` in `useCamera`) — so the same insets whether or
+ *  not a card is selected. */
 const FIELD_TOP = 92;
 const FIELD_PAD = 24;
-const INSPECTOR_RIGHT = 20 + 340;
 
 const SKY_INSETS: Insets = { top: FIELD_TOP, right: FIELD_PAD, bottom: FIELD_PAD, left: FIELD_PAD };
-
-function deckInsets(inspectorOpen: boolean): Insets {
-  return { top: FIELD_TOP, right: inspectorOpen ? INSPECTOR_RIGHT : FIELD_PAD, bottom: FIELD_PAD, left: FIELD_PAD };
-}
 
 /** The field's background: the nebula (themed) and the aurora over the fixed
  *  gradient. Page 04 lights the top and bottom edges; page 05 pulls the nebula
@@ -415,7 +413,7 @@ export function SkyView() {
     return map;
   }, [decks, byDeck, dueLoading]);
 
-  const insets = focusedDeckKey === null ? SKY_INSETS : deckInsets(selectedCardId !== null);
+  const insets = SKY_INSETS;
 
   // The header's due figure for its scope: every deck's, or the focused deck's.
   const dueInScope = focusedDeckKey === null ? dueTotal : (byDeck[focusedDeckKey] ?? 0);

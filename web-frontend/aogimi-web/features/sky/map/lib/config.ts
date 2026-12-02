@@ -364,8 +364,6 @@ export const LABEL_OFFSET_Y_PX = 5;
 /** Ring drawn around the selected star, beyond its radius. Wider than HOVER_HALO_PX on purpose:
  *  hover is a question and selection is an answer, and the two must read differently at a glance. */
 export const SELECT_HALO_PX = 8;
-/** The selected star's glow swells to this multiple of its radius. */
-export const SELECT_GLOW_SCALE = 5.6;
 
 /* ---------- the constellation links ---------- */
 /**

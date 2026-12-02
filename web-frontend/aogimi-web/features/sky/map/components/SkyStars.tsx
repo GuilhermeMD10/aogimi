@@ -12,7 +12,6 @@ import {
   ORBIT_ALPHA,
   RING_ALPHA,
   RING_DIM,
-  SELECT_GLOW_SCALE,
   SELECT_HALO_PX,
   STAR_MIN_LIT,
   clamp01,
@@ -136,7 +135,8 @@ type Props = {
   /** World units per screen px. */
   u: number;
   hovered: number | null;
-  /** The open card's star: ringed and its glow amplified, so the panel and the sky agree. */
+  /** The open card's star: ringed, and nothing else — the ring is the whole of what selection
+   *  does to a star, so the panel and the sky agree without the star changing. */
   selected: number | null;
   /** How strongly the front-text labels are faded up — `labelOpAt(zoom)`, 0 outside a focused deck. */
   labelOp: number;
@@ -180,9 +180,10 @@ export function SkyStars({
         });
         const r = rPx * u;
         // the gate is read off the *unboosted* core, so hovering a star never swaps which core form
-        // it wears — a bead popping in under the cursor would read as a glitch, not as feedback
+        // it wears — a bead popping in under the cursor would read as a glitch, not as feedback.
+        // Hover alone boosts: a selected star keeps its size, the ring is its only mark.
         const corePx = coreRadius(rPx);
-        const cr = corePx * u * (s.id === hovered || isSelected ? 1.22 : 1);
+        const cr = corePx * u * (s.id === hovered ? 1.22 : 1);
         const colour = starColor(s.mastery, ranks);
         const glow = glowOf(s.mastery);
         const rank = rankOf(s.mastery);
@@ -282,30 +283,22 @@ export function SkyStars({
               />
             )}
 
-            {/* 5 · the selected star: a wider ring in the chrome's white, over an amplified glow.
-                What ties the open card in the panel to its point of light in the sky. White rather
-                than a hue, so it cannot be mistaken for a rank under any preset — see SELECT_COLOR. */}
+            {/* 5 · the selected star: a wider ring in the chrome's white, and only that — the star
+                itself is drawn exactly as it was before the click. What ties the open card in the
+                panel to its point of light in the sky. White rather than a hue, so it cannot be
+                mistaken for a rank under any preset — see SELECT_COLOR. */}
             {isSelected && (
-              <>
-                <circle
-                  cx={s.x}
-                  cy={s.y}
-                  r={rPx * SELECT_GLOW_SCALE * u}
-                  fill={`url(#sky-glow-${s.mastery})`}
-                  opacity={0.9}
-                />
-                <circle
-                  className="sky-hover"
-                  cx={s.x}
-                  cy={s.y}
-                  r={r + SELECT_HALO_PX * u}
-                  fill="none"
-                  stroke={SELECT_COLOR}
-                  strokeOpacity={0.95}
-                  strokeWidth={1.8}
-                  vectorEffect="non-scaling-stroke"
-                />
-              </>
+              <circle
+                className="sky-hover"
+                cx={s.x}
+                cy={s.y}
+                r={r + SELECT_HALO_PX * u}
+                fill="none"
+                stroke={SELECT_COLOR}
+                strokeOpacity={0.95}
+                strokeWidth={1.8}
+                vectorEffect="non-scaling-stroke"
+              />
             )}
 
             {/* 6 · the core, in one of two forms. The bead's six layers of lit glass once there are
@@ -345,7 +338,7 @@ export function SkyStars({
                 fontSize={labelFontSize}
                 fontWeight={LABEL_FONT_WEIGHT}
                 fill={STAR_LABEL_COLOR}
-                fillOpacity={(isSelected ? 1 : 0.85) * labelOp}
+                fillOpacity={0.85 * labelOp}
               >
                 {clip(s.front, LABEL_MAX_CHARS)}
               </text>

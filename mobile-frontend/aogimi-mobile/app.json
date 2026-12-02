@@ -9,7 +9,6 @@
     "icon": "./assets/icon.png",
     "ios": {
       "supportsTablet": true,
-      "requireFullScreen": true,
       "bundleIdentifier": "com.aogimi.mobile",
       "icon": "./assets/icon.png",
       "infoPlist": {

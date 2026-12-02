@@ -44,6 +44,11 @@ const INSET = spacing.lg;
  * front, so the card would have to resize while edge-on, which reads as a
  * glitch rather than as a turn. See `FLIP_MS`.
  *
+ * Only a side change on the *same* card turns. A new card (a grade moved the
+ * queue on, an undo brought one back) shows its face at once: the turn is the
+ * reveal's gesture, not a page transition — the same rule as the web's
+ * `useFlip`.
+ *
  * Under the OS's reduce-motion switch the swap is immediate, the same way
  * `Touchable` drops its nudge.
  */
@@ -72,6 +77,18 @@ export function StudyCard({
   // than derived so the outgoing face stays mounted while it fades.
   const [shown, setShown] = useState(side);
   const fade = useRef(new Animated.Value(1)).current;
+
+  // Only a side change on the *same* card turns. A grade moves the queue on
+  // and resets `side` to front in the same render, and without this the
+  // instance still holds `shown === 'back'` — so the first paint is the *new*
+  // card's answer, fading out. Snapped during render (React's "adjusting state
+  // when a prop changes") rather than in an effect, so that frame never
+  // paints. Mirrors the web's `useFlip`.
+  const [shownFor, setShownFor] = useState(card.id);
+  if (shownFor !== card.id) {
+    setShownFor(card.id);
+    setShown(side);
+  }
 
   useEffect(() => {
     if (side === shown) return;

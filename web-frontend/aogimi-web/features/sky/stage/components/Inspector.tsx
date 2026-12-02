@@ -13,9 +13,9 @@ import type { SkyCardRecord } from '../types';
 
 /**
  * The selected card, as page 05's dark inspector panel — inside the Sky
- * field, on the right, from under the header to the field's bottom edge. The
- * camera takes a second right inset while it is open (`INSPECTOR_RIGHT` in
- * `SkyView`) so the ringed star is never underneath it.
+ * field, on the right, from under the header to the field's bottom edge. It
+ * floats over the sky and takes no camera inset — the ringed star may sit
+ * underneath it, and the reader pans it out; see `SKY_INSETS` in `SkyView`.
  *
  * Top to bottom: JLPT chip + rank label · the front · `[reading]` · the
  * schedule line (`Interval: 12h · Next: due now`) · numbered meanings · the
