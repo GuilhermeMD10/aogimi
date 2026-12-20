@@ -199,7 +199,7 @@ cd mobile-frontend/aogimi-mobile  && npm run verify:camera          # worklet vs
 
 A personal project under active development, not a shipped product. What works today: importing and reading your own books, the full dictionary, decks and cards, the spaced-repetition runner, the star map, and cross-device sync of everything except the book files.
 
-Known gaps, stated plainly:
+Known gaps:
 
 - **No unit test suite.** The five harnesses cover the algorithms with the highest cost of being subtly wrong. They cover no route handler, no repository, no auth flow — and the auth surface is what most deserves tests.
 - **Registration is closed.** `POST /api/auth/register` returns 403 as the handler's first statement; everything behind it is intact and unreachable. The demo account above is the way in.
